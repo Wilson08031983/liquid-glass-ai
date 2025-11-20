@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
+import logo from "@/assets/liquid-glass-logo.png";
 
 export const GlassNav = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -35,10 +35,8 @@ export const GlassNav = () => {
           )}
         >
           <div className="flex items-center justify-between px-6 py-4">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="Liquid Glass Logo" className="w-12 h-12 object-contain" />
               <span className="text-lg font-semibold">Liquid Glass</span>
             </div>
 
