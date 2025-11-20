@@ -1,6 +1,9 @@
-import { Droplets, Sparkles, Layers, Zap, Globe, Palette } from "lucide-react";
+import { Droplets, Sparkles, Layers, Zap, Globe, Palette, Waves, Triangle } from "lucide-react";
 import { GlassCard } from "@/components/GlassCard";
 import { FeatureCard } from "@/components/FeatureCard";
+import { GlassNav } from "@/components/GlassNav";
+import { AnimatedSection } from "@/components/AnimatedSection";
+import { InteractiveGlassDemo } from "@/components/InteractiveGlassDemo";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/liquid-glass-hero.jpg";
 
@@ -38,8 +41,14 @@ const Index = () => {
     },
   ];
 
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    element?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="min-h-screen">
+      <GlassNav />
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background with image */}
@@ -78,10 +87,11 @@ const Index = () => {
                 <Button 
                   size="lg" 
                   className="text-lg px-8 py-6 rounded-xl bg-gradient-to-r from-primary to-accent hover:shadow-xl hover:scale-105 transition-all duration-300"
+                  onClick={() => scrollToSection("features")}
                 >
                   Explore Features
                 </Button>
-                <Button 
+                <Button
                   size="lg" 
                   variant="outline"
                   className="text-lg px-8 py-6 rounded-xl glass-strong hover:shadow-lg hover:scale-105 transition-all duration-300"
@@ -94,10 +104,34 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Interactive Demo Section */}
+      <AnimatedSection id="demo" className="relative py-32 px-6 bg-gradient-to-b from-background to-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center px-4 py-2 rounded-full glass mb-6 text-sm font-medium text-primary">
+              <Waves className="w-4 h-4 mr-2" />
+              Interactive Demo
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Experience the Glass Effect
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Play with the controls to understand how backdrop blur and opacity create the liquid glass aesthetic
+            </p>
+          </div>
+
+          <InteractiveGlassDemo />
+        </div>
+      </AnimatedSection>
+
       {/* Features Section */}
-      <section className="relative py-32 px-6">
+      <AnimatedSection id="features" className="relative py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
+            <div className="inline-flex items-center px-4 py-2 rounded-full glass mb-6 text-sm font-medium text-primary">
+              <Triangle className="w-4 h-4 mr-2" />
+              Core Features
+            </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Design Principles
             </h2>
@@ -108,22 +142,65 @@ const Index = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <div
+              <AnimatedSection
                 key={feature.title}
-                className="animate-float"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                delay={index * 100}
               >
                 <FeatureCard {...feature} />
-              </div>
+              </AnimatedSection>
             ))}
           </div>
         </div>
-      </section>
+      </AnimatedSection>
+
+      {/* Principles Showcase */}
+      <AnimatedSection id="principles" className="relative py-32 px-6 bg-gradient-to-b from-muted/30 to-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Visual Harmony
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Every element works together to create a cohesive, beautiful experience
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <GlassCard className="p-8 text-center group hover:shadow-2xl">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <Layers className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Depth</h3>
+              <p className="text-muted-foreground">Layered transparency creates spatial relationships</p>
+            </GlassCard>
+
+            <GlassCard className="p-8 text-center group hover:shadow-2xl">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <Sparkles className="w-8 h-8 text-accent" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Clarity</h3>
+              <p className="text-muted-foreground">Crystal-clear interfaces maintain readability</p>
+            </GlassCard>
+
+            <GlassCard className="p-8 text-center group hover:shadow-2xl">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <Zap className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Motion</h3>
+              <p className="text-muted-foreground">Fluid animations feel natural and responsive</p>
+            </GlassCard>
+          </div>
+        </div>
+      </AnimatedSection>
 
       {/* Call to Action Section */}
-      <section className="relative py-32 px-6">
+      <AnimatedSection id="cta" className="relative py-32 px-6">
         <div className="max-w-4xl mx-auto">
           <GlassCard intensity="strong" className="p-12 md:p-16 text-center">
+            <div className="inline-flex items-center px-4 py-2 rounded-full glass mb-6 text-sm font-medium text-primary">
+              <Sparkles className="w-4 h-4 mr-2 animate-glow" />
+              Start Building
+            </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Ready to Build?
             </h2>
@@ -131,15 +208,24 @@ const Index = () => {
               Start creating beautiful, fluid interfaces that users will love. 
               Join the next generation of design.
             </p>
-            <Button 
-              size="lg"
-              className="text-lg px-10 py-6 rounded-xl bg-gradient-to-r from-primary to-accent hover:shadow-xl hover:scale-105 transition-all duration-300"
-            >
-              Get Started Today
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                size="lg"
+                className="text-lg px-10 py-6 rounded-xl bg-gradient-to-r from-primary to-accent hover:shadow-xl hover:scale-105 transition-all duration-300"
+              >
+                Get Started Today
+              </Button>
+              <Button 
+                size="lg"
+                variant="outline"
+                className="text-lg px-10 py-6 rounded-xl glass-strong hover:shadow-lg hover:scale-105 transition-all duration-300"
+              >
+                View Examples
+              </Button>
+            </div>
           </GlassCard>
         </div>
-      </section>
+      </AnimatedSection>
 
       {/* Footer */}
       <footer className="relative py-12 px-6 border-t border-border/50">
