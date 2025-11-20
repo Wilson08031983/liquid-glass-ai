@@ -57,6 +57,13 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // South African flag colors
+        sa: {
+          red: "hsl(var(--sa-red))",
+          blue: "hsl(var(--sa-blue))",
+          green: "hsl(var(--sa-green))",
+          gold: "hsl(var(--sa-gold))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
