@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
-import logo from "@/assets/liquid-glass-logo.png";
+import logo from "@/assets/mzansi-reporta-logo.png";
 
 export const GlassNav = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -36,8 +36,8 @@ export const GlassNav = () => {
         >
           <div className="flex items-center justify-between px-6 py-4">
             <div className="flex items-center gap-3">
-              <img src={logo} alt="Liquid Glass Logo" className="w-12 h-12 object-contain" />
-              <span className="text-lg font-semibold">Liquid Glass</span>
+              <img src={logo} alt="Mzansi Reporta Logo" className="w-12 h-12 object-contain" />
+              <span className="text-lg font-semibold">Mzansi Reporta</span>
             </div>
 
             <div className="hidden md:flex items-center gap-2">
